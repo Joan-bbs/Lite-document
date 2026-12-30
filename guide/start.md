@@ -1,6 +1,6 @@
 # 快速开始
 
-这份手册由 [Lite](https://github.com/Joan-bbs/lite) 与 [Lite-Plus](https://github.com/nuomiiiii/Lite-Plus) 共用。带 <PlusBadge /> 徽标的内容仅适用于 Lite-Plus；它在共用功能上增加代理节点、用户、套餐、证书和订阅管理。
+这份手册由 [Lite](https://github.com/Joan-bbs/lite) 与 Lite-Plus 共用。带 <PlusBadge /> 徽标的内容仅适用于 Lite-Plus；它在共用功能上增加代理节点、用户、套餐、证书和订阅管理。
 
 安装脚本、Docker 镜像、数据库迁移和后台功能均以本分支为准。当前适用版本见[版本与功能范围](/guide/versioning)。
 

@@ -94,7 +94,7 @@ environment:
 
 ## 二进制部署
 
-从 [Lite-Plus Releases](https://github.com/nuomiiiii/Lite-Plus/releases) 下载系统和架构匹配的产物。服务端资产仍使用 `Lite-<系统>-<架构>` 命名，例如：
+从 Lite-Plus Releases 下载系统和架构匹配的产物。服务端资产仍使用 `Lite-<系统>-<架构>` 命名，例如：
 
 ```sh
 chmod +x Lite-linux-amd64 && ./Lite-linux-amd64 server -l 0.0.0.0:28777

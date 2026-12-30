@@ -37,7 +37,7 @@
 
 ## GitHub 代理
 
-如果服务器访问 GitHub 不稳定，可在“系统设置 → 通用 → GitHub 代理”填写代理地址，例如 `https://gh-proxy.com`；留空表示不使用代理。该地址用于主题 Release 查询、主题 GitHub 安装、主题市场 GitHub 资源下载，以及主题一键更新和自动更新中的 GitHub 来源。保存时只接受 HTTP 或 HTTPS 外部地址，并会去除查询参数、片段和末尾斜杠。
+如果服务器访问 GitHub 不稳定，可在“系统设置 → 通用 → GitHub 代理”填写代理地址，例如 `https://proxy.example.com`；留空表示不使用代理。该地址用于主题 Release 查询、主题 GitHub 安装、主题市场 GitHub 资源下载，以及主题一键更新和自动更新中的 GitHub 来源。保存时只接受 HTTP 或 HTTPS 外部地址，并会去除查询参数、片段和末尾斜杠。
 
 在节点部署指令中勾选 GitHub 代理时，后台会自动填入当前设置的地址；部署命令仍可按需修改。
 

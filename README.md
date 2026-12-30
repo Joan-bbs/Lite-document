@@ -6,6 +6,15 @@
 
 [安装主控](install/linux.md) · [安装 Agent](install/agent.md) · [主控下载](https://github.com/Joan-bbs/Lite/releases) · [主题下载](https://github.com/Joan-bbs/Lite-theme/releases)
 
+## 自有化版本的网络设置
+
+- 主控 2.4.1 默认通过本地 MMDB 判断地区。首次缺少数据库或点击更新时从 Joan-bbs/Lite 的 lite-assets 分支下载。升级后请检查“设置 → 通用”保留的历史配置。
+- 外部 ASN 补查与自动汇率默认关闭。前者会向第三方查询未识别的路由 IP，后者每 6 小时获取参考汇率。
+- 主题市场没有预设目录。可直接上传 ZIP、添加自选来源或继续使用内置主题。
+- Agent 2.4.0.1 从主控的 /api/public/client-ip 获取当前地址。先升级主控。主控只有 IPv4 时，若还需上报 IPv6，可使用 --custom-ipv6 指定。反向代理须正确传递客户端地址，且不得缓存此接口。
+- 默认沿用系统 DNS。对 --custom-dns 可通过 --fallback-dns 添加逗号分隔的备用解析器，不配置时没有公共备用列表。
+- 主题使用系统字体。MJPEG 优先复用 data/font.ttf，缺少时从 lite-assets 获取附带 OFL 的霞鹜文楷包。
+
 ## 本地运行
 
 ```bash
