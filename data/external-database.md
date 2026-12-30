@@ -94,7 +94,7 @@ Lite 容器中的 `127.0.0.1` 指向 Lite 容器本身。数据库运行在另�
 ```yaml
 services:
   lite:
-    image: ghcr.io/nuomiiiii/lite:latest
+    image: ghcr.io/joan-bbs/lite:latest
     restart: unless-stopped
     ports:
       - "27777:27777"

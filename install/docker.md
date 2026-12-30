@@ -14,13 +14,13 @@ docker run -d \
   --restart unless-stopped \
   -p 27777:27777 \
   -v "$(pwd)/data:/app/data" \
-  ghcr.io/nuomiiiii/lite:latest
+  ghcr.io/joan-bbs/lite:latest
 ```
 
 也可以先单独拉取当前正式版：
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite:latest
+docker pull ghcr.io/joan-bbs/lite:latest
 ```
 
 镜像包含 `linux/amd64` 和 `linux/arm64`。
@@ -38,7 +38,7 @@ http://服务器地址:27777
 ```yaml
 services:
   lite:
-    image: ghcr.io/nuomiiiii/lite:latest
+    image: ghcr.io/joan-bbs/lite:latest
     container_name: lite
     restart: unless-stopped
     ports:
@@ -95,7 +95,7 @@ volumes:
 ## 更新容器
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite:latest
+docker pull ghcr.io/joan-bbs/lite:latest
 docker rm -f lite
 ```
 

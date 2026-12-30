@@ -492,8 +492,8 @@ dist/assets/...
 
 ## 与默认前端的关系
 
-- 前端仓库：[nuomiiiii/Lite-web](https://github.com/nuomiiiii/Lite-web)
-- 服务端仓库：[nuomiiiii/lite](https://github.com/nuomiiiii/lite)
+- 前端仓库：[Joan-bbs/Lite-web](https://github.com/Joan-bbs/Lite-web)
+- 服务端仓库：[Joan-bbs/lite](https://github.com/Joan-bbs/lite)
 - 安装与启用：[主题管理](/themes/)
 - 接口字段：[API 与 RPC2](/development/api)
 - 兼容策略：[兼容与公共接口](/development/compatibility)

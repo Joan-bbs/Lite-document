@@ -11,7 +11,7 @@
 3. 在已安装主题中选择并启用。
 4. 回到公共首页确认实际主题已经切换。
 
-全新安装默认提供 [Lite-Theme](https://github.com/nuomiiiii/Lite-theme)。它与其他主题一样支持更新和删除，但只有在系统中还存在另一个可用主题时才能删除。主题管理始终要求至少保留一个可用主题，避免公开大屏没有渲染入口。
+全新安装默认提供 [Lite-Theme](https://github.com/Joan-bbs/Lite-theme)。它与其他主题一样支持更新和删除，但只有在系统中还存在另一个可用主题时才能删除。主题管理始终要求至少保留一个可用主题，避免公开大屏没有渲染入口。
 
 当前配套 Lite-Theme 为 `1.3.0`，首页卡片重新整理网络质量区域，按探测任务展示延迟、丢包率和可选的回程线路标签。公开大屏与后台沿用统一的 UI 风格；资源使用与历史趋势支持显示 Swap，探测延迟保留两位小数。整段探测失败时曲线显示断点，部分失败时仍显示成功样本的延迟及实际丢包率。
 
@@ -19,7 +19,7 @@
 
 私有站点未登录时会先显示访问提示，不会提前加载实时数据；登录失效后也会返回提示页，不再反复重连。节点账单周期会根据到期日和计费周期计算起始日，首页实时上下行速率使用十进制单位。此前已有的负载状态颜色、卡片带宽开关、探测曲线跳转、列表位置恢复和手机端紧凑布局继续保留。
 
-原经典主题不再捆绑在 Lite 中。如需使用，可单独安装 [lite-Classic](https://github.com/nuomiiiii/lite-Classic)；它是独立提取版本，不代表后续一定持续维护。
+原经典主题不再捆绑在 Lite 中。如需使用，可单独安装 [lite-Classic](https://github.com/Joan-bbs/lite-Classic)；它是独立提取版本，不代表后续一定持续维护。
 
 导入成功但首页仍是默认主题时，检查：
 
@@ -136,6 +136,6 @@ Lite-Theme `1.3.0` 当前构建还修复了离线节点的实时流量显示：�
 - [API 与 RPC2](/development/api)
 - [Agent RFC](/development/agent-rfc)
 - [兼容与公共接口](/development/compatibility)
-- Web 仓库：[nuomiiiii/Lite-web](https://github.com/nuomiiiii/Lite-web)
-- 默认主题：[nuomiiiii/Lite-theme](https://github.com/nuomiiiii/Lite-theme)
-- 经典主题独立提取版：[nuomiiiii/lite-Classic](https://github.com/nuomiiiii/lite-Classic)
+- Web 仓库：[Joan-bbs/Lite-web](https://github.com/Joan-bbs/Lite-web)
+- 默认主题：[Joan-bbs/Lite-theme](https://github.com/Joan-bbs/Lite-theme)
+- 经典主题独立提取版：[Joan-bbs/lite-Classic](https://github.com/Joan-bbs/lite-Classic)

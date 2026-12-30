@@ -28,7 +28,7 @@ Linux 安装脚本的默认值如下：
 推荐直接执行后台生成的命令。需要手工安装时，可下载脚本后运行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/install.sh -o install-lite-agent.sh
+curl -fsSL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/install.sh -o install-lite-agent.sh
 sudo bash install-lite-agent.sh \
   --endpoint "https://example.com" \
   --token "你的-Agent-Token" \
@@ -39,7 +39,7 @@ sudo bash install-lite-agent.sh \
 
 脚本再次运行时会替换原 Lite-agent 服务和程序，适合更新或修改必须重装才能生效的安装参数。从上游 `komari-agent` 接续原节点时，请使用下方专用迁移脚本。
 
-FreeBSD 请从 [Agent Releases](https://github.com/nuomiiiii/Lite-agent/releases) 下载对应架构的二进制，按 [JSON 配置](/remote/agent#json-配置)启动，并自行配置系统服务。当前脚本不会自动创建 FreeBSD 原生 rc.d 服务。
+FreeBSD 请从 [Agent Releases](https://github.com/Joan-bbs/Lite-agent/releases) 下载对应架构的二进制，按 [JSON 配置](/remote/agent#json-配置)启动，并自行配置系统服务。当前脚本不会自动创建 FreeBSD 原生 rc.d 服务。
 
 ::: danger 保护节点凭据
 Cloudflare Access Service Token、完整安装命令和历史身份文件都属于敏感信息。不要把它们或服务启动参数、日志原样贴到公开工单。
@@ -49,25 +49,25 @@ Cloudflare Access Service Token、完整安装命令和历史身份文件都属�
 
 如果已经完成从上游 Komari 到 Lite 的服务端迁移，并且原有节点记录仍保留在 Lite 后台，可在每台仍运行上游 `komari-agent` 的服务器上使用专用迁移脚本接续原节点。不要重新添加节点或生成新 Token。
 
-脚本会保留原面板地址、Token 和启动参数，安装 Lite-agent，并在新服务成功启动后才卸载旧服务。具体变更记录见 [Lite-agent 2.3.6.0 Release](https://github.com/nuomiiiii/Lite-agent/releases/tag/2.3.6.0)。
+脚本会保留原面板地址、Token 和启动参数，安装 Lite-agent，并在新服务成功启动后才卸载旧服务。具体变更记录见 [Lite-agent 2.3.6.0 Release](https://github.com/Joan-bbs/Lite-agent/releases/tag/2.3.6.0)。
 
 Linux 上主控地址不变时执行：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.sh | sudo bash
 ```
 
 主控改为新地址时执行：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.sh | sudo bash -s -- \
+curl -sL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.sh | sudo bash -s -- \
   --endpoint "https://lite.example.com"
 ```
 
 Windows 上在管理员 PowerShell 中执行：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.ps1 -UseBasicParsing -OutFile 'migrate.ps1'; & .\migrate.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.ps1 -UseBasicParsing -OutFile 'migrate.ps1'; & .\migrate.ps1"
 ```
 
 迁移时不要传入新的 `--token`，也不要修改安装目录或服务名。Docker 不运行迁移脚本，应保留原来的 endpoint 和 Token 参数，直接重建为 Lite-agent 容器。
@@ -77,13 +77,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iwr https://raw.gith
 Docker 用户应优先使用后台生成的 `docker run` 或 Compose 配置。默认拉取 `latest`：
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite-agent:latest
+docker pull ghcr.io/joan-bbs/lite-agent:latest
 ```
 
 需要固定当前正式版时使用：
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite-agent:2.3.10.1
+docker pull ghcr.io/joan-bbs/lite-agent:2.3.10.1
 ```
 
 镜像地址必须使用小写 `lite-agent`；如果后台生成的命令中仍是 `Lite-agent`，请先改为上述小写地址，否则 Docker 会拒绝执行。
@@ -248,7 +248,7 @@ sudo systemctl status lite-agent --no-pager -l
 ### Docker
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite-agent:latest
+docker pull ghcr.io/joan-bbs/lite-agent:latest
 ```
 
 拉取后使用 Lite 后台为原节点生成的普通参数、卷挂载和重启策略重建容器。旧自动发现容器在改用普通部署命令并确认原节点上线前，不要删除持久化的 `auto-discovery.json`。

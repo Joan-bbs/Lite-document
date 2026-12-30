@@ -6,7 +6,7 @@
 
 | 项目 | Lite | Lite-Plus 新安装 |
 | --- | --- | --- |
-| 服务端镜像 | `ghcr.io/nuomiiiii/lite` | `ghcr.io/nuomiiiii/lite-plus` |
+| 服务端镜像 | `ghcr.io/joan-bbs/lite` | `ghcr.io/joan-bbs/lite-plus` |
 | 默认 HTTP 端口 | `27777` | `28777` |
 | 默认 HTTPS 端口 | `36888` | `37888`，启用后才监听 |
 | Linux 服务 | `lite` | `lite-plus` |
@@ -55,7 +55,7 @@ logread -e lite-plus
 ```yaml
 services:
   lite-plus:
-    image: ghcr.io/nuomiiiii/lite-plus:0.2.0
+    image: ghcr.io/joan-bbs/lite-plus:0.2.0
     container_name: lite-plus
     restart: unless-stopped
     ports:
@@ -77,7 +77,7 @@ docker compose up -d
 ## Docker 从 Lite 升级
 
 1. 停止原 Lite 容器，备份原程序信息及完整宿主机 `data` 目录；外部监控数据库另外备份。
-2. 在原编排中将镜像改为 `ghcr.io/nuomiiiii/lite-plus:0.2.0`。
+2. 在原编排中将镜像改为 `ghcr.io/joan-bbs/lite-plus:0.2.0`。
 3. 保持原有 `data` 挂载、端口、环境变量和证书挂载，沿用原入口重新创建容器。
 4. 确认原账号、节点、历史数据和 HTTPS 可用，再进入新增的“节点管理”。
 
@@ -119,7 +119,7 @@ Windows 下载对应产物后，在 PowerShell 中运行：
 | Linux 服务名 | `lite-plus-agent` |
 | Linux 安装目录 | `/opt/lite-plus-agent` |
 | 程序 | `/opt/lite-plus-agent/Lite-Plus-agent` |
-| Docker 镜像 | `ghcr.io/nuomiiiii/lite-plus-agent:0.2.0.0` |
+| Docker 镜像 | `ghcr.io/joan-bbs/lite-plus-agent:0.2.0.0` |
 
 已有 Lite-agent 时，在原节点执行 Plus 后台为**原节点**生成的部署指令，保留原节点 Token 与面板地址。默认布局可迁入 Plus 目录与服务名；自定义目录、服务名和证书挂载应按原部署核对。
 

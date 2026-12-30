@@ -147,7 +147,7 @@ export default defineConfig({
       },
     },
     socialLinks: [
-      { icon: "github", link: "https://github.com/nuomiiiii/lite" },
+      { icon: "github", link: "https://github.com/Joan-bbs/lite" },
     ],
     footer: {
       message: "基于 MIT 许可证发布",

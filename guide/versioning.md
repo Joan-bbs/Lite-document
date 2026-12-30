@@ -96,9 +96,9 @@ Lite 基于 [komari-monitor/komari](https://github.com/komari-monitor/komari) �
 
 - “与上游一致”表示当前 Lite 已按实际实现核对，所述行为可按同一方式使用。
 - “上游兼容”只表示文中明确列出的版本、数据或接口可以迁移或调用，不代表镜像、数据库和后台实现完全相同。
-- “Lite-agent”表示 `nuomiiiii/Lite-agent` 独立仓库的配套 Agent。当前只支持协议 2，不代表兼容上游或旧版 Agent。
+- “Lite-agent”表示 `Joan-bbs/Lite-agent` 独立仓库的配套 Agent。当前只支持协议 2，不代表兼容上游或旧版 Agent。
 - <PlusBadge /> 表示 Lite-Plus 专属内容；“Lite-Plus-agent”使用 Plus 独立的仓库、程序和更新源。
-- “本项目官方脚本”表示 `nuomiiiii/lite` 仓库发布的安装脚本，不是上游仓库的脚本。
+- “本项目官方脚本”表示 `Joan-bbs/lite` 仓库发布的安装脚本，不是上游仓库的脚本。
 - Lite 与上游确有差异时，页面会直接标注差异和适用范围，不要求读者自行判断。
 
 不要混用两个项目的 Docker 镜像地址，也不要让两个项目同时读写同一份数据目录。从上游切换到 Lite 前必须备份；当前已适配的迁移来源见[更新与数据库迁移](/install/update)。第三方主题和外部集成应使用公共接口，不应直接依赖内部数据库结构。

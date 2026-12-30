@@ -1,10 +1,10 @@
 # 快速开始
 
-这份手册由 [Lite](https://github.com/nuomiiiii/lite) 与 [Lite-Plus](https://github.com/nuomiiiii/Lite-Plus) 共用。带 <PlusBadge /> 徽标的内容仅适用于 Lite-Plus；它在共用功能上增加代理节点、用户、套餐、证书和订阅管理。
+这份手册由 [Lite](https://github.com/Joan-bbs/lite) 与 [Lite-Plus](https://github.com/nuomiiiii/Lite-Plus) 共用。带 <PlusBadge /> 徽标的内容仅适用于 Lite-Plus；它在共用功能上增加代理节点、用户、套餐、证书和订阅管理。
 
 安装脚本、Docker 镜像、数据库迁移和后台功能均以本分支为准。当前适用版本见[版本与功能范围](/guide/versioning)。
 
-当前配套 Agent 为 [`nuomiiiii/Lite-agent`](https://github.com/nuomiiiii/Lite-agent)。安装脚本、二进制、Docker 镜像和自动更新均使用 Lite-agent 自己的仓库与名称。
+当前配套 Agent 为 [`Joan-bbs/Lite-agent`](https://github.com/Joan-bbs/Lite-agent)。安装脚本、二进制、Docker 镜像和自动更新均使用 Lite-agent 自己的仓库与名称。
 
 <PlusBadge /> 使用 Lite-Plus 时，从[部署与从 Lite 升级](/plus/install)开始，并安装 Lite-Plus-agent。Plus 新安装默认 HTTP 端口为 `28777`；本页下方部署入口与 `27777` 示例面向 Lite。已有 Lite 实例迁到 Plus 时保留原实际端口。
 
@@ -60,8 +60,8 @@ HTTP 自动跳转默认关闭。先确认面板可以正常访问，再配置反
 
 ## 常用入口
 
-- 版本发布：[GitHub Releases](https://github.com/nuomiiiii/lite/releases)
-- Agent：[nuomiiiii/Lite-agent](https://github.com/nuomiiiii/Lite-agent)
+- 版本发布：[GitHub Releases](https://github.com/Joan-bbs/lite/releases)
+- Agent：[Joan-bbs/Lite-agent](https://github.com/Joan-bbs/Lite-agent)
 - Agent 安装、日志与卸载：[Agent 安装与维护](/install/agent)
 
 下一步：[使用 Docker 部署](/install/docker)、[使用 Linux 脚本安装](/install/linux)，或在服务端部署完成后[安装 Agent](/install/agent)。

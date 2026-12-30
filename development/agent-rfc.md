@@ -1,6 +1,6 @@
 # Agent RFC
 
-本页描述 Lite 服务端与 `nuomiiiii/Lite-agent` 当前实际使用的线协议，供第三方 Agent 和采集器开发。它不是对上游协议的兼容承诺。
+本页描述 Lite 服务端与 `Joan-bbs/Lite-agent` 当前实际使用的线协议，供第三方 Agent 和采集器开发。它不是对上游协议的兼容承诺。
 
 ::: info Agent 口径
 本文以 Lite `2.3.10` 的当前构建和 Lite-agent `2.3.10.1` 为实现基线。当前只支持协议 2，不保留 V1 端点、旧远程终端消息或自动降级。
@@ -493,7 +493,7 @@ X-Lite-Remote-Ticket: <ticket>
 
 Lite-agent `2.3.6.0` 在该通道的 `remote.ready` 消息中新增 `file_transfer: 2` 能力声明。支持此能力的后台可使用 `LTF1` 二进制文件帧，并行发送上传块；单块文件数据最多 1 MiB。文件帧与终端数据共用连接，接收方必须识别文件帧，不能把它当作终端输入或输出。
 
-第三方实现应按能力声明选择传输方式。未声明该能力或后台尚未适配时，继续使用原有文件消息；这不改变主通道的 Agent 协议版本，也不恢复已经移除的旧终端协议。二进制帧格式可对照 [Lite-agent 文件帧实现](https://github.com/nuomiiiii/Lite-agent/blob/main/terminal/file_frame.go)适配。
+第三方实现应按能力声明选择传输方式。未声明该能力或后台尚未适配时，继续使用原有文件消息；这不改变主通道的 Agent 协议版本，也不恢复已经移除的旧终端协议。二进制帧格式可对照 [Lite-agent 文件帧实现](https://github.com/Joan-bbs/Lite-agent/blob/main/terminal/file_frame.go)适配。
 
 旧终端协议（`/api/clients/terminal`、`agent.terminal.request`、`"message": "terminal"`）已删除，当前版本不会降级。
 

@@ -23,7 +23,7 @@ Lite 可以从已有 Lite、旧 Komari Lite 以及已支持的上游数据库来
 拉取当前正式版镜像：
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite:latest
+docker pull ghcr.io/joan-bbs/lite:latest
 docker rm -f lite
 ```
 
@@ -35,7 +35,7 @@ docker run -d \
   --restart unless-stopped \
   -p 27777:27777 \
   -v "$(pwd)/data:/app/data" \
-  ghcr.io/nuomiiiii/lite:latest
+  ghcr.io/joan-bbs/lite:latest
 ```
 
 镜像包含 `linux/amd64` 和 `linux/arm64`。使用 Compose 时执行 `docker compose pull` 后重新创建服务即可，不需要修改为固定版本标签。
@@ -77,12 +77,12 @@ docker run -d \
 主控地址没有变化时，在节点上执行下面一条命令：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.sh | sudo bash
 ```
 
 迁移脚本会读取原 `komari-agent` 的主控地址、Token 和启动参数，安装 Lite-agent，并在新服务成功启动后才卸载上游 Agent。完成后回到 Lite 后台，确认原节点恢复在线且历史数据仍归属于同一节点。
 
-主控地址已经变化、Windows 节点和 Docker Agent 的迁移方法见[从上游 komari-agent 迁移](/install/agent#从上游-komari-agent-迁移)。具体变更记录见 [Lite-agent 2.3.6.0 Release](https://github.com/nuomiiiii/Lite-agent/releases/tag/2.3.6.0)。
+主控地址已经变化、Windows 节点和 Docker Agent 的迁移方法见[从上游 komari-agent 迁移](/install/agent#从上游-komari-agent-迁移)。具体变更记录见 [Lite-agent 2.3.6.0 Release](https://github.com/Joan-bbs/Lite-agent/releases/tag/2.3.6.0)。
 
 ## 升级到 Lite 2.3.10
 

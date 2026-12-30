@@ -3,7 +3,7 @@
 Agent 负责采集服务器状态、执行探测并在管理员授权后提供远程能力。
 
 ::: info Agent 口径
-本页使用 Lite 配套的 [`nuomiiiii/Lite-agent`](https://github.com/nuomiiiii/Lite-agent)。它有独立仓库、`Lite-agent-*` 二进制、Docker 镜像和自动更新源；协议细节见 [Agent RFC](/development/agent-rfc)。
+本页使用 Lite 配套的 [`Joan-bbs/Lite-agent`](https://github.com/Joan-bbs/Lite-agent)。它有独立仓库、`Lite-agent-*` 二进制、Docker 镜像和自动更新源；协议细节见 [Agent RFC](/development/agent-rfc)。
 
 <PlusBadge /> Lite-Plus 需使用独立的 Lite-Plus-agent 执行节点管理配置，安装、迁移与服务名称见 [Plus Agent](/plus/install#安装或迁移-plus-agent)。共用的监控与远程配置仍按本页操作。
 :::
@@ -34,7 +34,7 @@ Agent 负责采集服务器状态、执行探测并在管理员授权后提供�
 ./Lite-agent --config ./config.json
 ```
 
-完整参数以 [Agent 仓库](https://github.com/nuomiiiii/Lite-agent) 和 `./Lite-agent --help` 为准。
+完整参数以 [Agent 仓库](https://github.com/Joan-bbs/Lite-agent) 和 `./Lite-agent --help` 为准。
 
 ## 常用参数
 

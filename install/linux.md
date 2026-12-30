@@ -2,7 +2,7 @@
 
 <PlusBadge /> Lite-Plus 使用独立安装脚本及 `lite-plus` 服务，见 [Plus Linux 安装](/plus/install#linux-安装)。下方脚本适用于 Lite。
 
-本项目官方安装脚本支持使用 systemd 的常见 Linux 发行版，以及 OpenWrt / iStoreOS 等使用 procd 的软路由。这里的“官方”专指 `nuomiiiii/lite` 仓库中的脚本。
+本项目官方安装脚本支持使用 systemd 的常见 Linux 发行版，以及 OpenWrt / iStoreOS 等使用 procd 的软路由。这里的“官方”专指 `Joan-bbs/lite` 仓库中的脚本。
 
 官方 Linux 包提供 `amd64`、`arm64`、`386`、`riscv64` 和 `loong64`。软路由也需要匹配其中一种架构；不能仅根据设备运行 OpenWrt 就判断可以安装。
 
@@ -11,13 +11,13 @@
 复制以下一行命令，即可下载并运行安装脚本：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/nuomiiiii/lite/main/install-lite.sh -o install-lite.sh && sudo sh install-lite.sh
+curl -fsSL https://raw.githubusercontent.com/Joan-bbs/lite/main/install-lite.sh -o install-lite.sh && sudo sh install-lite.sh
 ```
 
 OpenWrt / iStoreOS 通常直接使用 root 登录，也可能没有 bash、sudo 或 curl。以 root 登录后，复制以下一行命令即可使用 wget 下载并安装：
 
 ```sh
-wget -O install-lite.sh https://raw.githubusercontent.com/nuomiiiii/lite/main/install-lite.sh && sh install-lite.sh
+wget -O install-lite.sh https://raw.githubusercontent.com/Joan-bbs/lite/main/install-lite.sh && sh install-lite.sh
 ```
 
 脚本会让你选择稳定版或快照版、监听端口和安装操作。默认安装目录为 `/opt/lite`，默认端口为 `27777`。systemd 环境使用 `lite.service`，procd 环境使用 `/etc/init.d/lite`。安装完成后访问 `http://服务器或路由器地址:27777`。

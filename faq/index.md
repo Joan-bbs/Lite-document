@@ -112,4 +112,4 @@
 - 相关时间段的日志。
 - 可复现步骤与浏览器控制台错误。
 
-提交到 [nuomiiiii/lite Issues](https://github.com/nuomiiiii/lite/issues)。公开内容前先删除域名、IP、Tunnel 凭据和备份文件。
+提交到 [Joan-bbs/lite Issues](https://github.com/Joan-bbs/lite/issues)。公开内容前先删除域名、IP、Tunnel 凭据和备份文件。
