@@ -1,12 +1,12 @@
 # 部署与从 Lite 升级 <PlusBadge />
 
-本页仅适用于 Lite-Plus。监控、告警与远程管理的共用操作仍可查阅原手册；安装时请使用 Plus 自己的脚本、镜像和 Release。
+本页仅适用于独立的 Lite-Plus。Joan-bbs 只发行 Lite，以下 registry.example.com 为示例占位符，须换成已核实的 Plus 来源。监控、告警与远程管理的共用操作仍可查阅原手册；安装时请使用 Plus 自己的脚本、镜像和 Release。
 
 ## 部署参数
 
 | 项目 | Lite | Lite-Plus 新安装 |
 | --- | --- | --- |
-| 服务端镜像 | `ghcr.io/joan-bbs/lite` | `ghcr.io/joan-bbs/lite-plus` |
+| 服务端镜像 | `ghcr.io/joan-bbs/lite` | `registry.example.com/lite-plus` |
 | 默认 HTTP 端口 | `27777` | `28777` |
 | 默认 HTTPS 端口 | `36888` | `37888`，启用后才监听 |
 | Linux 服务 | `lite` | `lite-plus` |
@@ -18,17 +18,7 @@
 
 ## Linux 安装
 
-systemd 主机复制一行下载并运行：
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/nuomiiiii/Lite-Plus/main/install-lite.sh -o install-lite-plus.sh && sudo sh install-lite-plus.sh
-```
-
-OpenWrt / iStoreOS 以 root 登录后使用：
-
-```sh
-wget -O install-lite-plus.sh https://raw.githubusercontent.com/nuomiiiii/Lite-Plus/main/install-lite.sh && sh install-lite-plus.sh
-```
+请从已核实的 Plus 发行方获取安装程序。使用普通 Lite 请参阅 [Lite 安装](/install/linux)。
 
 新安装默认访问 `http://服务器地址:28777`，按原有安装引导创建管理员和站点。已通过脚本部署到 `/opt/lite` 的 Lite 实例，先停止并备份原程序和完整数据，再运行 Plus 脚本选择“升级”，沿用原端口与数据。脚本会把旧 `lite` 服务迁为 `lite-plus`。
 
@@ -55,7 +45,7 @@ logread -e lite-plus
 ```yaml
 services:
   lite-plus:
-    image: ghcr.io/joan-bbs/lite-plus:0.2.0
+    image: registry.example.com/lite-plus:0.2.0
     container_name: lite-plus
     restart: unless-stopped
     ports:
@@ -77,7 +67,7 @@ docker compose up -d
 ## Docker 从 Lite 升级
 
 1. 停止原 Lite 容器，备份原程序信息及完整宿主机 `data` 目录；外部监控数据库另外备份。
-2. 在原编排中将镜像改为 `ghcr.io/joan-bbs/lite-plus:0.2.0`。
+2. 在原编排中将镜像改为 `registry.example.com/lite-plus:0.2.0`。
 3. 保持原有 `data` 挂载、端口、环境变量和证书挂载，沿用原入口重新创建容器。
 4. 确认原账号、节点、历史数据和 HTTPS 可用，再进入新增的“节点管理”。
 
@@ -119,17 +109,11 @@ Windows 下载对应产物后，在 PowerShell 中运行：
 | Linux 服务名 | `lite-plus-agent` |
 | Linux 安装目录 | `/opt/lite-plus-agent` |
 | 程序 | `/opt/lite-plus-agent/Lite-Plus-agent` |
-| Docker 镜像 | `ghcr.io/joan-bbs/lite-plus-agent:0.2.0.0` |
+| Docker 镜像 | `registry.example.com/lite-plus-agent:0.2.0.0` |
 
 已有 Lite-agent 时，在原节点执行 Plus 后台为**原节点**生成的部署指令，保留原节点 Token 与面板地址。默认布局可迁入 Plus 目录与服务名；自定义目录、服务名和证书挂载应按原部署核对。
 
-仍使用上游 komari-agent，且服务端已迁到 Plus 时，可保留原身份执行 Plus 的迁移脚本：
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/nuomiiiii/Lite-Plus-agent/main/migrate.sh -o migrate-lite-plus-agent.sh && sudo bash migrate-lite-plus-agent.sh
-```
-
-主控地址发生变化时，在执行脚本的末尾追加 `--endpoint "https://新的主控地址"`。不要传入新的 Token。Docker 节点保留 endpoint、Token 和状态目录挂载，改用 Plus Agent 镜像重新创建容器。
+使用 Plus 迁移脚本且主控地址发生变化时，在执行脚本的末尾追加 `--endpoint "https://新的主控地址"`。不要传入新的 Token。Docker 节点保留 endpoint、Token 和状态目录挂载，改用 Plus Agent 镜像重新创建容器。
 
 节点管理的配置通道与浏览器远程终端分开。需要防火墙、服务防护、入站联动放行、终端、文件、远程执行或 MCP 时，仍按共用手册同时开启站点和 Agent 远程控制开关并完成授权。防火墙还需 Agent 具备管理主机规则的权限，见[服务器防火墙](/plus/firewall)。服务防护另需在 Linux 节点完成[环境检查与启用](/plus/protection#environment)。
 

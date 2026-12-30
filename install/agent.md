@@ -1,5 +1,7 @@
 # Agent 安装与维护
 
+> 使用 Agent 2.4.0.1 前，请先升级主控至 2.4.1。公网 IP 查询仅使用该主控，请勿让代理缓存 `/api/public/client-ip`。主控仅有单栈时，另一地址可以通过 `--custom-ipv4` 或 `--custom-ipv6` 指定。只有配合 `--custom-dns` 使用 `--fallback-dns` 才会启用自定义备用列表。
+
 <PlusBadge /> Lite-Plus 节点管理需要 Lite-Plus-agent，安装源、服务名与目录见 [Plus Agent 安装与迁移](/plus/install#安装或迁移-plus-agent)。下方版本、镜像和维护命令适用于普通 Lite-agent。
 
 当前配套版本为 Lite-agent `2.3.10.1`，推荐配合 Lite `2.3.10` 的当前服务端和后台构建使用，改善长时间大量输出命令时的终端交互。ICMP、TCP 和 HTTP 探测支持小数毫秒上报，Lite 优先使用 `value_ms`，按 `0.01 ms` 精度保存；旧版 Lite 仍可使用整数 `value`。HTTP 探测使用常见浏览器请求头。远程文件二进制传输与并行上传、精确流量重置、MCP 完整管理、上游 Agent 迁移、HTTP 压缩回退、运行时内存优化和 Windows 安装修复继续保留。远程终端、文件管理、远程执行和 MCP 共用本地远程控制开关。
