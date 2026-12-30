@@ -2,9 +2,9 @@
 
 ![Lite](public/assets/lite-banner.svg)
 
-这是 [Lite](https://github.com/Joan-bbs/lite) 与 [Lite-Plus](https://github.com/nuomiiiii/Lite-Plus) 共用的中文手册，基于 VitePress 构建。Plus 专属页面和内容使用紫色 `PLUS` 徽标，并集中放在 `plus/` 目录。
+本手册适用于 [Joan-bbs/Lite](https://github.com/Joan-bbs/Lite)。Lite-Plus 是独立项目，不属于本仓库的发行范围。
 
-在线访问：[https://github.com/Joan-bbs/Lite-document](https://github.com/Joan-bbs/Lite-document)
+[安装主控](install/linux.md) · [安装 Agent](install/agent.md) · [主控下载](https://github.com/Joan-bbs/Lite/releases) · [主题下载](https://github.com/Joan-bbs/Lite-theme/releases)
 
 ## 本地运行
 

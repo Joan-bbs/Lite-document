@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Deploy after configuring GitHub Pages
+        default: false
 
 permissions:
   contents: read
@@ -28,6 +33,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - name: Setup Pages
+        if: inputs.publish
         id: pages
         uses: actions/configure-pages@v5
       - name: Install dependencies
@@ -35,13 +41,14 @@ jobs:
       - name: Build
         run: pnpm docs:build
         env:
-          DOCS_BASE: ${{ steps.pages.outputs.base_path }}/
+          DOCS_BASE: ${{ steps.pages.outputs.base_path || '/Lite-document' }}/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
 
   deploy:
+    if: inputs.publish
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
